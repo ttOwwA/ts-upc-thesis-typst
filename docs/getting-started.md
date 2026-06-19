@@ -196,12 +196,29 @@ ts-upc-thesis-typst-master/
     hide-advisor: false,
     mask: "***",
   ),
+  signatures: (
+    author: none,
+    advisor: none,
+    date: none,
+  ),
 )
 ```
 
 把双引号里的内容改成你的真实信息即可。后面的封面和原创性声明等会自动读取这份配置，不需要重复修改。
 
 如果需要隐藏姓名，把 `hide-author` 或 `hide-advisor` 改成 `true`。隐藏后，封面和致谢中的姓名会显示为 `***`，导师的“姓名+老师/教授”“姓+老师/教授”也会自动隐藏。
+
+如果需要在原创性声明和授权书中插入签名图片，把 `signatures` 改成：
+
+```typst
+signatures: (
+  author: image("images/author-sign.png", height: 24pt),
+  advisor: image("images/advisor-sign.png", height: 24pt),
+  date: "2026年6月20日",
+)
+```
+
+签名图片建议使用透明背景 PNG/PDF。`date` 会同时用于原创性声明和授权书中的四个日期位置；保持 `none` 时显示空白年月日。启用隐名时，对应作者或导师的签名图片也会自动隐藏。
 
 ### 修改摘要
 

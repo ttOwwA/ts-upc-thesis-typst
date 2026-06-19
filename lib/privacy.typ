@@ -16,6 +16,10 @@
   ))
 }
 
+#let _signatures(info) = {
+  info.at("signatures", default: (:))
+}
+
 #let _hidden-name(info, key, hidden) = {
   let name = _field(info, key)
   if hidden and name != "" {
@@ -51,6 +55,19 @@
     college: _field(info, "college"),
     major: _field(info, "major"),
     date: _field(info, "date"),
+  )
+}
+
+#let display-signatures(info) = {
+  let privacy = _privacy(info)
+  let signatures = _signatures(info)
+  let hide-author = privacy.at("hide-author", default: false)
+  let hide-advisor = privacy.at("hide-advisor", default: false)
+
+  (
+    author: if hide-author { none } else { signatures.at("author", default: none) },
+    advisor: if hide-advisor { none } else { signatures.at("advisor", default: none) },
+    date: signatures.at("date", default: none),
   )
 }
 

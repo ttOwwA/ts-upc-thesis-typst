@@ -63,15 +63,40 @@
 }
 
 // ---- 内部辅助：签名与日期栏（原创性声明 / 授权书共用） ----
-#let _signature-block(author-label, advisor-label) = {
+#let _signature-cell(label, signature: none) = {
+  align(center, [
+    #label#h(4pt)
+    #if signature != none {
+      box(place(left + horizon, dy: -4pt, signature))
+    }
+  ])
+}
+
+#let _signature-date-cell(signature-date, tail-space: 1em) = {
+  align(right, {
+    if signature-date == none or signature-date == "" {
+      [年#h(1.5em)月#h(1.5em)日#h(tail-space)]
+    } else {
+      [#signature-date#h(tail-space)]
+    }
+  })
+}
+
+#let _signature-block(author-label, advisor-label, signatures: (:)) = {
+  let author-signature = signatures.at("author", default: none)
+  let advisor-signature = signatures.at("advisor", default: none)
+  let signature-date = signatures.at("date", default: none)
+
   v(63pt)
   grid(
     columns: (1fr, 1fr),
-    align(center, [#author-label#h(4pt)]), align(center, [#advisor-label#h(4pt)]),
+    _signature-cell(author-label, signature: author-signature),
+    _signature-cell(advisor-label, signature: advisor-signature),
   )
   grid(
     columns: (1fr, 1fr),
-    align(right, [年#h(1.5em)月#h(1.5em)日#h(1.5em)]), align(right, [年#h(1.5em)月#h(1.5em)日#h(1em)]),
+    _signature-date-cell(signature-date, tail-space: 1.5em),
+    _signature-date-cell(signature-date),
   )
 }
 
@@ -332,7 +357,7 @@
 
 // ---- 原创性声明 ----
 // 注意：页面设置（header/footer）由调用方统一控制，本函数只输出内容。
-#let upcoriginality(title: "") = {
+#let upcoriginality(title: "", signatures: (:)) = {
   v(4pt)
   align(center, text(size: utils.xiaosan, font: upchei, [#h(2em)学位论文原创性声明]))
   v(35pt)
@@ -350,12 +375,12 @@
     ]
   }
 
-  _signature-block("论文作者（签名）：", "指导教师确认（签名）：")
+  _signature-block("论文作者（签名）：", "指导教师确认（签名）：", signatures: signatures)
 }
 
 // ---- 版权授权书 ----
 // 注意：页面设置（header/footer）由调用方统一控制，本函数只输出内容。
-#let upclicense() = {
+#let upclicense(signatures: (:)) = {
   v(49pt)
   align(center, text(size: utils.xiaosan, font: upchei, [#h(2em)学位论文版权使用授权书]))
   v(35pt)
@@ -366,7 +391,7 @@
   ]
 
   v(32pt)
-  _signature-block("论文作者（签名）：", "指导教师（签名）：")
+  _signature-block("论文作者（签名）：", "指导教师（签名）：", signatures: signatures)
 }
 
 // ---- 附录环境 ----

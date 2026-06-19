@@ -41,8 +41,17 @@
     hide-advisor: false,
     mask: "***",
   ),
+  signatures: (
+    // 示例：author: image("images/author-sign.png", height: 24pt),
+    // 示例：advisor: image("images/advisor-sign.png", height: 24pt),
+    // 示例：date: "2026年6月10日",
+    author: none,
+    advisor: none,
+    date: none,
+  ),
 )
 #let display-info = privacy.display-info(thesis-info)
+#let display-signatures = privacy.display-signatures(thesis-info)
 
 #show: documentclass.with(
   theme: theme-apply,
@@ -63,8 +72,8 @@
 
 // ---- 原创性声明与授权书（同一页） ----
 #set page(header: none, footer: none)
-#upcoriginality(title: display-info.title)
-#upclicense()
+#upcoriginality(title: display-info.title, signatures: display-signatures)
+#upclicense(signatures: display-signatures)
 #pagebreak()
 
 // ---- 中文摘要 ----
