@@ -14,6 +14,8 @@ A Typst template for bachelor's thesis of China University of Petroleum (East Ch
 
 ## 使用方式
 
+> **说明**：本模板为个人开源项目，参考学校《本科毕业设计（论文）WORD模板》制作。由于每年学校论文提交要求都有所变化，建议使用前与导师确认是否符合院系具体要求。
+
 ### Typst Universe（推荐）
 
 模板已上传至 [Typst Universe](https://typst.app/universe/package/modern-upc-thesis)，可直接通过包管理器导入：
@@ -99,7 +101,3 @@ sudo apt-get install fonts-fandol
 ## 许可证
 
 MIT License
-
----
-
-> **说明**：本模板为个人开源项目，参考学校《本科毕业设计（论文）撰写规范》制作。使用前建议与导师确认是否符合院系具体要求。
