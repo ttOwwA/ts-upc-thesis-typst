@@ -182,35 +182,26 @@ ts-upc-thesis-typst-master/
 在文件开头找到这段代码：
 
 ```typst
-#show: documentclass.with(
-  theme: theme-apply.with(
-    title: "论文标题",
-    author: "作者姓名",
-    advisor: "导师姓名",
-    institute: "学院名称",
-    university: "中国石油大学（华东）",
+#let thesis-info = (
+  title: "论文标题",
+  subtitle: "副标题（可选）",
+  author: "作者姓名",
+  advisor: "导师姓名",
+  student-id: "学号",
+  college: "学院",
+  major: "专业",
+  date: "2026年6月20日",
+  privacy: (
+    hide-author: false,
+    hide-advisor: false,
+    mask: "***",
   ),
 )
 ```
 
-把双引号里的内容改成你的真实信息即可。
+把双引号里的内容改成你的真实信息即可。后面的封面和原创性声明等会自动读取这份配置，不需要重复修改。
 
-再往下找到封面部分：
-
-```typst
-#titlepage(
-  title: "论文标题",
-  subtitle: "副标题（可选）",
-  author: "作者姓名",
-  student-id: "学号",
-  college: "学院",
-  major: "专业",
-  advisor: "导师姓名",
-  date: "2026年6月20日",
-)
-```
-
-同样，把引号里的占位符替换为你的真实信息。副标题如果没有，可以删掉那一行。
+如果需要隐藏姓名，把 `hide-author` 或 `hide-advisor` 改成 `true`。隐藏后，封面和致谢中的姓名会显示为 `***`，导师的“姓名+老师/教授”“姓+老师/教授”也会自动隐藏。
 
 ### 修改摘要
 

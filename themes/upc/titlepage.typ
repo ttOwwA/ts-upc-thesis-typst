@@ -14,7 +14,6 @@
   college: "",
   major: "",
   advisor: "",
-  university: "中国石油大学（华东）",
   date: "",
 ) = {
   // 封面无页眉页脚

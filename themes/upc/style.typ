@@ -7,7 +7,6 @@
 #import "../../lib/utils.typ"
 #import "../../lib/i18n.typ"
 #import "colors.typ" as colors
-#import "defaults.typ" as defaults
 
 // ---- UPC 字体族（供本主题内复用） ----
 #let upcsong = fonts.get-cjk-serif()
@@ -130,16 +129,7 @@
 }
 
 // ---- 样式应用函数 ----
-#let apply(
-  title: "",
-  author: "",
-  advisor: "",
-  institute: defaults.institute,
-  university: defaults.university,
-  date: datetime.today(),
-  language: "zh",
-  body,
-) = {
+#let apply(body) = {
   // ---- 页面设置 ----
   // 边距由 lib/base.typ 统一设置，此处只负责页眉页脚
   set page(

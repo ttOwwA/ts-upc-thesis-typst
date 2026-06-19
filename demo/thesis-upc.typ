@@ -3,7 +3,7 @@
 // 中国石油大学（华东）本科毕业设计论文
 // ============================================================
 
-#import "../lib.typ": documentclass, make-outline
+#import "../lib.typ": documentclass, make-outline, privacy
 #import "../themes/upc/style.typ": (
   apply as theme-apply,
   setup-mainmatter,
@@ -21,31 +21,43 @@
 #import "../themes/upc/titlepage.typ": titlepage
 #import "@preview/gb7714-bilingual:0.2.3": init-gb7714, gb7714-bibliography
 
-#show: documentclass.with(
-  theme: theme-apply.with(
-    title: "线性表的设计和实现",
-    author: "",
-    advisor: "",
-    institute: "",
-    university: "中国石油大学（华东）",
-  ),
-)
-
-// ---- 封面 ----
-#titlepage(
+#let thesis-info = (
   title: "线性表的设计和实现",
   subtitle: "基于C++ Builder 6.0的实现",
   author: "",
+  advisor: "",
   student-id: "",
   college: "",
   major: "",
-  advisor: "",
   date: "",
+  privacy: (
+    hide-author: false,
+    hide-advisor: false,
+    mask: "***",
+  ),
+)
+#let display-info = privacy.display-info(thesis-info)
+
+#show: documentclass.with(
+  theme: theme-apply,
+)
+#show: privacy.apply.with(info: thesis-info)
+
+// ---- 封面 ----
+#titlepage(
+  title: display-info.title,
+  subtitle: display-info.subtitle,
+  author: display-info.author,
+  student-id: display-info.at("student-id"),
+  college: display-info.college,
+  major: display-info.major,
+  advisor: display-info.advisor,
+  date: display-info.date,
 )
 
 // ---- 原创性声明与授权书（同一页） ----
 #set page(header: none, footer: none)
-#upcoriginality(title: "线性表的设计和实现")
+#upcoriginality(title: display-info.title)
 #upclicense()
 #pagebreak()
 

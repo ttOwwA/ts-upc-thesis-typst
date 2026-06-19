@@ -23,34 +23,47 @@
   upclicense,
   appendix-env,
   titlepage,
+  privacy,
 )
 #import "@preview/gb7714-bilingual:0.2.3": init-gb7714, gb7714-bibliography
 
-#show: documentclass.with(
-  theme: theme-apply.with(
-    title: "论文标题",
-    author: "作者姓名",
-    advisor: "导师姓名",
-    institute: "学院名称",
-    university: "中国石油大学（华东）",
-  ),
-)
-
-// ---- 封面 ----
-#titlepage(
+#let thesis-info = (
   title: "论文标题",
   subtitle: "副标题（可选）",
   author: "作者姓名",
+  advisor: "导师姓名",
   student-id: "学号",
   college: "学院",
   major: "专业",
-  advisor: "导师姓名",
   date: "2026年6月20日",
+  privacy: (
+    hide-author: false,
+    hide-advisor: false,
+    mask: "***",
+  ),
+)
+#let display-info = privacy.display-info(thesis-info)
+
+#show: documentclass.with(
+  theme: theme-apply,
+)
+#show: privacy.apply.with(info: thesis-info)
+
+// ---- 封面 ----
+#titlepage(
+  title: display-info.title,
+  subtitle: display-info.subtitle,
+  author: display-info.author,
+  student-id: display-info.at("student-id"),
+  college: display-info.college,
+  major: display-info.major,
+  advisor: display-info.advisor,
+  date: display-info.date,
 )
 
 // ---- 原创性声明与授权书（同一页） ----
 #set page(header: none, footer: none)
-#upcoriginality(title: "论文标题")
+#upcoriginality(title: display-info.title)
 #upclicense()
 #pagebreak()
 

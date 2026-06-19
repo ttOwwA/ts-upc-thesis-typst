@@ -17,8 +17,6 @@
     appendix: "附录",
     // 学校通用
     bachelor-thesis: "本科毕业设计（论文）",
-    university: "大学",
-    institute: "学院",
     advisor: "指导教师",
     author: "学生姓名",
     date: "完成日期",
@@ -39,8 +37,6 @@
     chapter: "Chapter",
     appendix: "Appendix",
     bachelor-thesis: "Bachelor Thesis",
-    university: "University",
-    institute: "School",
     advisor: "Advisor",
     author: "Author",
     date: "Date",

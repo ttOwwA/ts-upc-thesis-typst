@@ -25,6 +25,7 @@ A Typst template for bachelor's thesis of China University of Petroleum (East Ch
   frontmatter-header, mainmatter-header, footer-content,
   upcabstractcn, upcabstracten, upcacknowledgements,
   upcoriginality, upclicense, appendix-env, titlepage,
+  privacy,
 )
 ```
 

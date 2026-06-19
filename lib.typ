@@ -4,14 +4,6 @@
 // ============================================================
 
 #let documentclass(
-  // === 元信息 ===
-  title: "",
-  author: "",
-  advisor: "",
-  institute: "",
-  university: "",
-  date: auto,
-  
   // === 语言 ===
   language: "zh",
   
@@ -91,6 +83,7 @@
 #import "lib/utils.typ"
 #import "lib/i18n.typ"
 #import "lib/hyperref.typ"
+#import "lib/privacy.typ" as _privacy
 
 // 导出 make-outline，供模板直接使用
 #let make-outline = hyperref.make-outline
@@ -100,6 +93,9 @@
 
 // 导出表头辅助函数
 #let hcell = utils.hcell
+
+// 导出隐名辅助函数
+#let privacy = _privacy
 
 // ---- 导出 UPC 主题函数（供模板直接使用，避免子路径导入） ----
 #import "themes/upc/style.typ" as _upc-style
