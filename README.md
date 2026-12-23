@@ -2,7 +2,7 @@
 
 A Typst template for bachelor's thesis of China University of Petroleum (East China).
 
-中国石油大学（华东）本科毕业设计（论文）Typst 模板，独立框架，开箱即用。
+中国石油大学（华东）本科毕业设计（论文）Typst 模板，高效排版，省时省命。
 
 [![Typst Universe](https://img.shields.io/badge/Typst%20Universe-modern--upc--thesis-blue)](https://typst.app/universe/package/modern-upc-thesis)
 
@@ -97,13 +97,15 @@ ts-upc-thesis-typst/
 | Times New Roman | 西文正文（Windows）|
 | DejaVu Serif | 西文正文（Linux）|
 
-Linux/WSL 可安装 Fandol 作为中文字体回退：
+Linux/WSL 可安装 [Yinshui](https://ctan.org/pkg/yinshui) 字体，放到任意目录后通过 `TYPST_FONT_PATHS` 指定：
 
 ```bash
-sudo apt-get install fonts-fandol
+curl -fsSL -o yinshui.zip https://mirrors.ctan.org/fonts/yinshui.zip
+unzip yinshui.zip
+TYPST_FONT_PATHS=$PWD/yinshui typst compile demo/thesis-upc.typ
 ```
 
-**Typst Web App**：在线环境未预装 Windows 中文字体（SimSun/SimHei 等）。如需获得与本地 Windows 一致的字形，请将 Fandol 或系统字体文件（`.ttf`/`.otf`）上传至项目根目录，Typst 会自动发现并优先使用。
+**Typst Web App**：在线环境未预装 Windows 中文字体（SimSun/SimHei 等）。如需获得与本地 Windows 一致的字形，请将 Yinshui 或系统字体文件（`.ttf`/`.otf`）上传至项目根目录，Typst 会自动发现并优先使用。
 
 **注意**：Windows 用户编译时可能会出现 `warning: unknown font family: deja vu serif`，此为无害警告（Times New Roman 已被正确使用）。若想去掉该警告，可临时删除 `lib/fonts.typ` 中的 `"DejaVu Serif"`。
 

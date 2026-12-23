@@ -18,7 +18,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     env:
-      TYPST_FONT_PATHS: ${{ github.workspace }}/fandol
+      TYPST_FONT_PATHS: ${{ github.workspace }}/yinshui
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,21 +28,25 @@ jobs:
         with:
           typst-version: ^0.14.0
 
-      - name: Install Fandol fonts
-        shell: bash
+      - name: Cache Yinshui fonts
+        id: cache-yinshui
+        uses: actions/cache@v4
+        with:
+          path: yinshui
+          key: yinshui-0.150
+
+      - name: Install Yinshui fonts (Linux)
+        if: runner.os == 'Linux' && steps.cache-yinshui.outputs.cache-hit != 'true'
         run: |
-          curl -fsSL -o fandol.zip https://mirrors.ctan.org/fonts/fandol.zip
-          python3 -c "import zipfile; zipfile.ZipFile('fandol.zip').extractall('.')"
-          rm -f fandol/FandolBraille-*.otf fandol/*-Bold.otf
-          echo "Fandol fonts installed to ./fandol"
-          ls -la fandol/
+          curl -fsSL --retry 3 -o yinshui.zip https://mirrors.mit.edu/CTAN/fonts/yinshui.zip
+          python3 -c "import zipfile; zipfile.ZipFile('yinshui.zip').extractall('.')"
+          rm -f yinshui.zip
 
       - name: Install dependencies (Ubuntu)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils
-          sudo apt-get install -y fonts-fandol || true
 
       - name: Install Python & PyMuPDF
         uses: actions/setup-python@v5

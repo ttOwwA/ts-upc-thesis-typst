@@ -12,6 +12,7 @@
 #let cjk-serif = (
   "SimSun",
   "NSimSun",
+  "Yinshui Song",
   "FandolSong",
   "Noto Serif CJK SC",
   "Source Han Serif SC",
@@ -20,6 +21,7 @@
 // CJK 黑体（标题/强调）回退链
 #let cjk-sans = (
   "SimHei",
+  "Yinshui Hei",
   "FandolHei",
   "Noto Sans CJK SC",
   "Source Han Sans SC",
@@ -28,13 +30,17 @@
 // CJK 楷体回退链
 #let cjk-kai = (
   "KaiTi",
+  "Yinshui WenKai",
   "FandolKai",
+  "Noto Serif CJK SC",
 )
 
 // CJK 仿宋回退链
 #let cjk-fang = (
   "FangSong",
+  "Yinshui ZhuqueFang",
   "FandolFang R",
+  "Noto Serif CJK SC",
 )
 
 // 辅助函数：返回可用的字体列表
