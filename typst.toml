@@ -8,7 +8,7 @@ description = "中国石油大学（华东）本科毕设论文模板。A templa
 repository = "https://github.com/ttOwwA/ts-upc-thesis-typst"
 keywords = ["thesis", "template", "bachelor", "upc", "china university of petroleum", "typst"]
 categories = ["thesis"]
-exclude = [".agents", "demo", "AGENTS.md", ".gitignore"]
+exclude = [".agents", "assets", "demo", "AGENTS.md", ".gitignore"]
 compiler = "0.12.0"
 
 [template]

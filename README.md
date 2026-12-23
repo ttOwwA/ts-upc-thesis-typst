@@ -12,6 +12,15 @@ A Typst template for bachelor's thesis of China University of Petroleum (East Ch
 
 > 🚀 **第一次使用？** 推荐阅读 [《从零开始写论文：小白上手教程》](https://github.com/ttOwwA/ts-upc-thesis-typst/blob/v0.2.0/docs/getting-started.md)，无需编程基础，15 分钟上手。
 
+<p align="center">
+  <a href="https://qm.qq.com/q/JwOwXfILCy">
+    <img src="assets/qq-group.png" alt="QQ 交流群二维码" width="220">
+  </a>
+</p>
+
+
+> 扫码或点击加入 **QQ 交流群**：模板使用问题、Bug 反馈、改进建议都欢迎。
+
 ## 使用方式
 
 > **说明**：本模板为个人开源项目，参考学校《本科毕业设计（论文）WORD模板》制作。由于每年学校论文提交要求都有所变化，建议使用前与导师确认是否符合院系具体要求。
